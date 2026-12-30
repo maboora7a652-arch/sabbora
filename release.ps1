@@ -8,13 +8,22 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 function Invoke-Git { & git @args; if ($LASTEXITCODE) { throw "git $args did not work" } }
+function Test-Published($Version) {
+    try {
+        Invoke-WebRequest "https://github.com/maboora7a652-arch/sabbora/releases/download/v$Version/update.json" -Method Head -UseBasicParsing | Out-Null
+        $true
+    } catch {
+        # Anything but a clear "not found" stops the release.
+        if (-not $_.Exception.Response -or [int]$_.Exception.Response.StatusCode -ne 404) { throw }
+        $false
+    }
+}
 
 $properties = Join-Path $PSScriptRoot 'gradle.properties'
 $text = [IO.File]::ReadAllText($properties)
 $old = [version][regex]::Match($text, '(?m)^sabbora\.version=([\d.]+)').Groups[1].Value
 # One whose tests failed has a tag but was never published, and can be tried again.
-cmd /c "gh release view v$Version >nul 2>nul"
-if (-not $LASTEXITCODE) { throw "$Version is published already" }
+if (Test-Published $Version) { throw "$Version is published already" }
 if ([version]$Version -lt $old) { throw "$Version is older than $old" }
 if ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'CHANGELOG.md')) -notmatch "(?m)^## $([regex]::Escape($Version))\s*$") {
     throw "Write what is new under '## $Version' in CHANGELOG.md first"
