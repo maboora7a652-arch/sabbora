@@ -25,7 +25,15 @@ jobs:
           distribution: temurin
           java-version: 25 # as in Android Studio: older ones write other digits in Arabic
           java-package: jdk+jmods
-          cache: gradle
+      # What a tag keeps, the next tag cannot see. The tests of main have most of it.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository/org/robolectric
+          key: gradle-laptop-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-laptop-
 
       - name: Compare the tag with the version
         run: |
