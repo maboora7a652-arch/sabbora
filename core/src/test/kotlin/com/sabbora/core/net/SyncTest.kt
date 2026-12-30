@@ -10,6 +10,8 @@ import com.sabbora.core.ink.Tool
 import java.io.File
 import java.net.Socket
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -118,11 +120,16 @@ class SyncTest {
         val laptop = Laptop()
         val first = serve(laptop)
         val port = first.localPort
-        laptop.afterSave = { first.close() }
+        val died = CountDownLatch(1)
+        laptop.afterSave = {
+            first.close()
+            died.countDown()
+        }
         val c = client(Tablet())
         c.connect("127.0.0.1", port, null)
         c.submit(write("a"))
-        eventually("first save") { laptop.received.size == 1 }
+        assertTrue(died.await(5, TimeUnit.SECONDS), "timed out: first save")
+        assertEquals(1, laptop.received.size)
 
         laptop.afterSave = {}
         serve(laptop, port)
