@@ -75,7 +75,7 @@ compose.desktop {
                 // No administrator is needed, for the first time or for an update.
                 perUserInstall = true
                 // Beside the program's own data in Sabbora, which an update must not touch.
-                installationPath = "Programs/Sabbora" // a backslash gets lost on the way to jpackage
+                installationPath = """Programs\\Sabbora""" // jpackage reads two backslashes as one, and one as none
                 // Windows knows by this that a newer version replaces this one. It never changes.
                 upgradeUuid = "8f1a5f0e-6f0b-4c1d-9d53-5b0c6a2f7e41"
             }
