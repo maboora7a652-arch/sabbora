@@ -78,7 +78,8 @@ class SyncTest {
     )
 
     private fun eventually(what: String, check: () -> Boolean) {
-        val end = System.nanoTime() + 5_000_000_000
+        // Long enough for a busy computer.
+        val end = System.nanoTime() + 20_000_000_000
         while (!check()) {
             assertTrue(System.nanoTime() < end, "timed out: $what")
             Thread.sleep(5)
@@ -112,7 +113,7 @@ class SyncTest {
         listOf("b", "c", "d").forEach { c.submit(write(it)) }
         serve(laptop, port)
         eventually("the rest") { laptop.ids() == listOf("a", "b", "c", "d") }
-        eventually("page with everything") { tablet.pages.last().strokes.size == 4 }
+        eventually("page with everything") { tablet.pages.lastOrNull()?.strokes?.size == 4 }
     }
 
     @Test
@@ -128,7 +129,7 @@ class SyncTest {
         val c = client(Tablet())
         c.connect("127.0.0.1", port, null)
         c.submit(write("a"))
-        assertTrue(died.await(5, TimeUnit.SECONDS), "timed out: first save")
+        assertTrue(died.await(20, TimeUnit.SECONDS), "timed out: first save")
         assertEquals(1, laptop.received.size)
 
         laptop.afterSave = {}

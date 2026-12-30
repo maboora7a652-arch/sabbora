@@ -12,8 +12,9 @@ function Invoke-Git { & git @args; if ($LASTEXITCODE) { throw "git $args did not
 $properties = Join-Path $PSScriptRoot 'gradle.properties'
 $text = [IO.File]::ReadAllText($properties)
 $old = [version][regex]::Match($text, '(?m)^sabbora\.version=([\d.]+)').Groups[1].Value
-$published = & git tag --list "v$Version"
-if ($published) { throw "$Version is published already" }
+# One whose tests failed has a tag but was never published, and can be tried again.
+cmd /c "gh release view v$Version >nul 2>nul"
+if (-not $LASTEXITCODE) { throw "$Version is published already" }
 if ([version]$Version -lt $old) { throw "$Version is older than $old" }
 if ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'CHANGELOG.md')) -notmatch "(?m)^## $([regex]::Escape($Version))\s*$") {
     throw "Write what is new under '## $Version' in CHANGELOG.md first"
@@ -24,6 +25,6 @@ if ((& git rev-parse --abbrev-ref HEAD) -ne 'main') { throw 'Releases are made f
 Invoke-Git add -A
 & git diff --cached --quiet
 if ($LASTEXITCODE) { Invoke-Git commit -m "Version $Version" }
-Invoke-Git tag "v$Version"
-Invoke-Git push origin main "v$Version"
+Invoke-Git tag --force "v$Version"
+Invoke-Git push origin main "+refs/tags/v$Version"
 "Version $Version is on its way: https://github.com/maboora7a652-arch/sabbora/actions"
