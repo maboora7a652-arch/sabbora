@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سبورة</string>
+    <string name="pen">قلم</string>
+    <string name="highlighter">هايلايتر</string>
+    <string name="eraser">ممحاة</string>
+    <string name="laser">ليزر</string>
+    <string name="move">تحريك</string>
+    <string name="undo">تراجع</string>
+    <string name="redo">إعادة</string>
+    <string name="previous">السابقة</string>
+    <string name="next">التالية</string>
+    <string name="new_page">جديدة</string>
+    <string name="strip">سطر مكبّر</string>
+    <string name="shapes">أشكال</string>
+    <string name="select">تحديد</string>
+    <string name="colors">ألوان</string>
+    <string name="width">سُمك</string>
+    <string name="hand_on">المسند شغال</string>
+    <string name="hand_off">المسند مقفول</string>
+    <string name="hand_on_hint">المسند شغال: اسند إيدك واكتب جنبها.</string>
+    <string name="hand_off_hint">المسند مقفول: القلم بيكتب في أي مكان، فارفع إيدك عن الشاشة.</string>
+    <string name="zoom_out">صغّر</string>
+    <string name="zoom_in">كبّر</string>
+    <string name="fit_width">رجّع الصفحة لعرض الشاشة</string>
+    <string name="percent">%1$d%%</string>
+    <string name="more">المزيد</string>
+    <string name="line">خط</string>
+    <string name="arrow">سهم</string>
+    <string name="rectangle">مربع</string>
+    <string name="ellipse">دايرة</string>
+    <string name="two_way">سهمين</string>
+    <string name="dashed">متقطع</string>
+    <string name="triangle">مثلث</string>
+    <string name="right_triangle">مثلث قايم</string>
+    <string name="diamond">معيّن</string>
+    <string name="parallelogram">متوازي</string>
+    <string name="trapezoid">شبه منحرف</string>
+    <string name="hexagon">سداسي</string>
+    <string name="cube">مكعب</string>
+    <string name="cylinder">أسطوانة</string>
+    <string name="cone">مخروط</string>
+    <string name="axes">محاور</string>
+    <string name="graph">جراف</string>
+    <string name="wave">موجة</string>
+    <string name="table">جدول</string>
+    <string name="resistor">مقاومة</string>
+    <string name="capacitor">مكثف</string>
+    <string name="coil">ملف</string>
+    <string name="source">بطارية</string>
+    <string name="ground">أرضي</string>
+    <string name="sum">نقطة جمع</string>
+    <string name="table_rows">صفوف الجدول</string>
+    <string name="table_columns">أعمدة</string>
+    <string name="how_to_shape">اسحب القلم على الورقة بحجم الشكل اللي عايزه.</string>
+    <string name="erase_stroke">الخط كله</string>
+    <string name="erase_part">اللي ألمسه بس</string>
+    <string name="eraser_size">حجم الممحاة %1$d</string>
+    <string name="paper">شكل الورقة</string>
+    <string name="paper_lines">سطور</string>
+    <string name="paper_grid">مربعات</string>
+    <string name="paper_blank">سادة</string>
+    <string name="bar_side">مكان الشريط</string>
+    <string name="top">فوق</string>
+    <string name="bottom">تحت</string>
+    <string name="right">يمين</string>
+    <string name="left">شمال</string>
+    <string name="clear_page">امسح الصفحة</string>
+    <string name="cleared">الصفحة اتمسحت. «تراجع» يرجّعها.</string>
+    <string name="rotate">لف الشاشة</string>
+    <string name="rotate_more">لف كمان</string>
+    <string name="two_pages">صفحتين</string>
+    <string name="add_file">صورة أو PDF</string>
+    <string name="export_pdf">صدّر PDF</string>
+    <string name="choose_page">اختار صفحة</string>
+    <string name="close">اقفل</string>
+    <string name="all_pages">كل الصفحات</string>
+    <string name="this_page">الصفحة دي بس</string>
+    <plurals name="export_pages">
+        <item quantity="zero">اختار صفحات</item>
+        <item quantity="one">صدّر صفحة واحدة</item>
+        <item quantity="two">صدّر صفحتين</item>
+        <item quantity="few">صدّر %1$d صفحات</item>
+        <item quantity="many">صدّر %1$d صفحة</item>
+        <item quantity="other">صدّر %1$d صفحة</item>
+    </plurals>
+    <string name="page_number">صفحة %1$d</string>
+    <string name="pdf_coming">بجهّز الـPDF…</string>
+    <string name="pdf_saved">الـPDF اتحفظ في التنزيلات (Download) باسم %1$s</string>
+    <string name="pdf_too_large">الصفحات دي كبيرة على إنها تتبعت للتابلت. صدّرها من اللابتوب.</string>
+    <string name="pdf_not_saved">الـPDF ما اتحفظش. شوف المساحة الفاضية على التابلت.</string>
+    <string name="file_coming">بجهّز الملف…</string>
+    <string name="file_failed">الملف ده ما اتفتحش. جرّب صورة أو PDF تاني.</string>
+    <string name="no_files_app">مفيش برنامج ملفات على التابلت أختار منه.</string>
+    <string name="place_picture">حرّك الصورة لمكانها، أو كبّرها من الركن، وبعدها دوس «خلاص».</string>
+    <string name="calculator">حاسبة</string>
+    <string name="calculator_move">اسحب من هنا عشان تحرّك الحاسبة</string>
+    <string name="calculate">احسبها</string>
+    <string name="calculate_reading">بقرا المسألة…</string>
+    <string name="calculate_doubt">مش متأكد من القراية، راجعها.</string>
+    <string name="calculate_missing">محتاج قيمة %1$s. اكتبها جنب المسألة وحددهم مع بعض.</string>
+    <string name="calculate_nothing">ما لقيتش حاجة تتحسب في اللي حددته.</string>
+    <string name="calculate_not_read">ما قدرتش أقرا المسألة. حددها لوحدها وجرّب تاني.</string>
+    <string name="calculate_no_reader">قارئ المسائل لسه ما نزلش. نزّله من برنامج اللابتوب.</string>
+    <string name="calculate_no_answer">اللابتوب ما ردّش. شوف الكابل وجرّب تاني.</string>
+    <string name="write_answer">اكتبه</string>
+    <string name="place_answer">حرّك الناتج لمكانه، وبعدها دوس «خلاص».</string>
+    <string name="tool_back">رجعت للأداة اللي قبلها</string>
+    <string name="weak_pen">القلم الضعيف: يقرا الكلام ويكتبه بخط واضح</string>
+    <string name="weak_pen_off">مقفول</string>
+    <string name="weak_pen_english">إنجليزي</string>
+    <string name="weak_pen_arabic">عربي</string>
+    <string name="weak_pen_loading">بجهّز القراية. أول مرة بس محتاجة نت، حوالي دقيقة.</string>
+    <string name="weak_pen_ready">جاهز. اكتب الكلمة وارفع القلم ثانية، والكلام اللي ما يتقريش يفضل زي ما كتبته.</string>
+    <string name="weak_pen_failed">القراية ما نزلتش. وصّل التابلت بالنت وجرّب تاني.</string>
+    <string name="weak_pen_stopped">مقفول. الخط زي ما بتكتبه بالظبط.</string>
+    <string name="as_written">زي ما كتبتها</string>
+    <string name="hide_bar">خبّي الشريط</string>
+    <string name="show_bar">أظهر الشريط</string>
+    <string name="copy">نسخة</string>
+    <string name="delete">امسح</string>
+    <string name="done_selecting">خلاص</string>
+    <string name="how_to_select">ارسم دايرة حوالين الكتابة، وبعدها اسحبها أو كبّرها من الركن</string>
+    <string name="drawing">الرسم</string>
+    <string name="smart_shapes">تعرّف على الأشكال</string>
+    <string name="smart_shapes_on">ارسم دايرة أو مربع أو مثلث أو خط، وثبّت القلم لحظة قبل ما ترفعه.</string>
+    <string name="smart_shapes_off">الرسم هيفضل زي ما رسمته.</string>
+    <string name="page_size">حجم الصفحة</string>
+    <string name="page_width">العرض</string>
+    <string name="page_height">الطول</string>
+    <string name="page_size_note">من %1$d لحد %2$d. لو صغّرت الصفحة، الكتابة اللي برّه الحدود بتستخبى وما بتتمسحش.</string>
+    <string name="size_a4">\u200FA4 بالطول</string>
+    <string name="size_a4_wide">\u200FA4 بالعرض</string>
+    <string name="size_square">مربعة</string>
+    <string name="size_screen">شاشة</string>
+    <string name="size_long">طويلة</string>
+    <string name="apply">طبّق</string>
+    <string name="cancel">رجوع</string>
+    <string name="settings">إعدادات</string>
+    <string name="online">متصل</string>
+    <string name="offline">مش متصل</string>
+    <string name="online_hint">متصل. كل اللي بتكتبه بيتحفظ على اللابتوب في وقتها.</string>
+    <string name="offline_hint">مش متصل. اللي بتكتبه محفوظ على التابلت، وهيروح لوحده أول ما توصّل الكابل وتفتح سبورة على اللابتوب.</string>
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="strip_on">قدام</string>
+    <string name="strip_back">ورا</string>
+    <string name="new_line">سطر جديد</string>
+    <string name="rest_hand">اسند إيدك هنا</string>
+    <string name="opening">بفتح آخر صفحة…</string>
+    <string name="connect_first">افتح برنامج سبورة على اللابتوب ووصّل الكابل عشان تبدأ</string>
+    <string name="needs_link">لازم التابلت يكون متصل باللابتوب عشان تعمل كده</string>
+    <string name="refused_pin">كود الربط غلط. اكتبه من شاشة اللابتوب.</string>
+    <string name="refused_blocked">محاولات كتير غلط. استنى نص دقيقة وجرّب تاني.</string>
+    <string name="refused_version">نسخة التابلت غير نسخة اللابتوب. وصّل الكابل، وحدّث التابلت من برنامج اللابتوب.</string>
+    <string name="repair">إصلاح التقطيع</string>
+    <string name="smoothing">تنعيم الخط</string>
+    <string name="direction">اتجاه الكتابة</string>
+    <string name="zoom">تكبير السطر المكبّر</string>
+    <string name="hand_reach">مساحة المسند</string>
+    <string name="writing_hand">بتكتب بإيدك</string>
+    <string name="turn">اتجاه الشاشة</string>
+    <string name="finger_taps">حركات الصوابع</string>
+    <string name="connection">الاتصال</string>
+    <string name="address">عنوان اللابتوب</string>
+    <string name="pin">كود الربط</string>
+    <string name="done">تمام</string>
+    <string name="color_label">لون %1$d</string>
+    <string-array name="repair_levels">
+        <item>مقفول</item>
+        <item>خفيف</item>
+        <item>متوسط</item>
+        <item>قوي</item>
+    </string-array>
+    <string-array name="directions">
+        <item>عربي، من اليمين</item>
+        <item>إنجليزي، من الشمال</item>
+    </string-array>
+    <string-array name="zooms">
+        <item>2.5x</item>
+        <item>3.5x</item>
+        <item>4.5x</item>
+    </string-array>
+    <string-array name="hand_reaches">
+        <item>صغيرة</item>
+        <item>متوسطة</item>
+        <item>كبيرة</item>
+    </string-array>
+    <string-array name="writing_hands">
+        <item>اليمين</item>
+        <item>الشمال</item>
+    </string-array>
+    <string-array name="turns">
+        <item>تلقائي مع حركة التابلت</item>
+        <item>بالعرض</item>
+        <item>بالعرض مقلوب</item>
+        <item>بالطول</item>
+        <item>بالطول مقلوب</item>
+    </string-array>
+    <string-array name="finger_tap_choices">
+        <item>صباعين تراجع، وتلاتة ممحاة</item>
+        <item>مقفولة</item>
+    </string-array>
+    <string-array name="connections">
+        <item>كابل USB</item>
+        <item>واي فاي</item>
+    </string-array>
+</resources>

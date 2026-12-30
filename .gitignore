@@ -1,0 +1,29 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+node_modules/
+
+# The reader's model is in a release of its own. See models/math/README.md.
+models/math/*.onnx
+models/math/tokenizer.json
+
+# Recordings of somebody's own writing. The tests that need them are skipped without them.
+*.csv
+
+# Keys are never published.
+*.keystore
+*.jks
+
+# The author's own notes on the work.
+/AGENTS.md
+/CLAUDE.md
+/HANDOFF.md
+/WORKLOG.md
+/PROGRESS.md
+/MASTER_PLAN.md
+/MVP.md
+/docs/superpowers/
+/.claude/

@@ -1,0 +1,120 @@
+# A tag such as v1.2.0 makes that release: release.ps1 sets it. One such as v1.2.0-try makes a
+# trial of the same version, which nobody's program is told about.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Compare the tag with the version
+        run: |
+          $version = (Select-String -Path gradle.properties -Pattern '^sabbora\.version=(.+)$').Matches[0].Groups[1].Value
+          if ($env:TAG -ne "v$version" -and -not $env:TAG.StartsWith("v$version-")) { throw "The tag is $env:TAG and the version is $version" }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      # Android takes an update only if it has the same key as the app that is there.
+      - name: Take the key of the tablet app
+        env:
+          KEY: ${{ secrets.ANDROID_KEY }}
+        run: |
+          if (-not $env:KEY) { throw 'The secret ANDROID_KEY is missing' }
+          New-Item -ItemType Directory -Force "$HOME/.android" | Out-Null
+          [IO.File]::WriteAllBytes("$HOME/.android/debug.keystore", [Convert]::FromBase64String($env:KEY))
+
+      # With it, the tests also read a problem.
+      - name: Take the reader's model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download reader-1 --dir models/math
+
+      - run: ./gradlew :core:test :desktop:test :tablet:testDebugUnitTest
+
+      # An older version, to update from.
+      - run: |
+          ./gradlew :desktop:packageMsi "-Psabbora.version=0.9.0"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory trial, out | Out-Null
+          Move-Item desktop/build/compose/binaries/main/msi/*.msi trial/old.msi
+
+      - run: ./gradlew :desktop:packageMsi
+
+      - name: Install the older version and update it, as the program does
+        timeout-minutes: 10
+        env:
+          SABBORA_ROOT: ${{ runner.temp }}\notebooks
+        run: |
+          Copy-Item desktop/build/compose/binaries/main/msi/*.msi trial/Sabbora.msi
+          $exe = "$env:LOCALAPPDATA\Programs\Sabbora\Sabbora.exe"
+          function Wait-Program {
+            foreach ($i in 1..60) {
+              $link = Get-NetTCPConnection -LocalPort 47800 -State Listen -ErrorAction SilentlyContinue
+              if ($link) { return $link[0].OwningProcess }
+              Start-Sleep 1
+            }
+            throw 'The program did not start'
+          }
+          function Get-Installed { (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'Sabbora').DisplayVersion }
+
+          Start-Process msiexec -ArgumentList '/i', "$PWD\trial\old.msi", '/qn', '/l*', "$PWD\trial\old.log" -Wait
+          "Installed: $(Get-Installed)"
+          if (-not (Test-Path $exe)) { Get-Content trial/old.log -Tail 40; throw 'The older version is not there' }
+          Start-Process $exe
+          $running = Wait-Program
+          "Running: $running"
+
+          $env:SABBORA_PID = $running
+          $env:SABBORA_MSI = "$PWD\trial\Sabbora.msi"
+          $env:SABBORA_EXE = $exe
+          $update = Start-Process cmd -ArgumentList '/d', '/c', "$PWD\desktop\src\main\resources\update.cmd" -PassThru -RedirectStandardOutput trial/update.log
+          Start-Sleep 5
+          Stop-Process -Id $running -Force
+          $update.WaitForExit()
+          Get-Content trial/update.log
+          $now = Wait-Program
+          "Installed: $(Get-Installed)"
+          if ("$(Get-Installed)" -ne $env:VERSION) { throw 'It was not updated' }
+          Start-Sleep 10
+          if (-not (Get-Process -Id $now -ErrorAction SilentlyContinue)) { throw 'The new version ended by itself' }
+          $folder = Split-Path $exe
+          foreach ($file in 'runtime\bin\java.exe', 'app\resources\Sabbora.apk', 'app\resources\adb\adb.exe') {
+            if (-not (Test-Path "$folder\$file")) { throw "$file did not come with it" }
+          }
+          Stop-Process -Id $now -Force
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Copy-Item desktop/build/compose/binaries/main/msi/*.msi out/Sabbora.msi
+          Copy-Item tablet/build/outputs/apk/release/tablet-release.apk out/Sabbora.apk
+          $log = Get-Content CHANGELOG.md -Raw
+          $found = [regex]::Match($log, "(?ms)^## $([regex]::Escape($env:VERSION))\s*?\r?\n(.*?)(?=^## |\z)")
+          if (-not $found.Success) { throw "CHANGELOG.md says nothing about $env:VERSION" }
+          $notes = $found.Groups[1].Value.Trim() -replace "`r", ''
+          $notes | Set-Content out/notes.md
+          [ordered]@{
+            version = $env:VERSION
+            notes = $notes
+            size = (Get-Item out/Sabbora.msi).Length
+            sha256 = (Get-FileHash out/Sabbora.msi -Algorithm SHA256).Hash.ToLower()
+          } | ConvertTo-Json | Set-Content out/update.json
+          $kind = if ($env:TAG -eq "v$env:VERSION") { '--latest' } else { '--prerelease' }
+          gh release create $env:TAG out/Sabbora.msi out/Sabbora.apk out/update.json --title "Sabbora $($env:TAG.Substring(1))" --notes-file out/notes.md $kind
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
