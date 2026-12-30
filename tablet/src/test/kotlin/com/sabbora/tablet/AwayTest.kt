@@ -40,13 +40,13 @@ class AwayTest : Rig() {
         tap("مش متصل")
         assertTrue(ShadowToast.getTextOfLatestToast().contains("محفوظ على التابلت"))
 
+        val file = File(files, "page.json")
+        // Windows, unlike Android, does not put a file in the place of another.
+        assertTrue(file.delete())
         app.pause().stop()
-        // Windows takes a moment to swap the files; Android does it in one step.
-        eventually("page is kept") { runCatching(::kept).getOrNull()?.strokes?.size == 3 }
-        assertEquals(page.board.page, kept())
+        eventually("page is kept") { file.exists() }
+        assertEquals(page.board.page, Json.decodeFromString(Page.serializer(), file.readText()))
         assertFalse("no half written file is left", File(files, "page.json.new").exists())
         app.start().resume()
     }
-
-    private fun kept() = Json.decodeFromString(Page.serializer(), File(files, "page.json").readText())
 }

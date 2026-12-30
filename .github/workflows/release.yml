@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: 25 # as in Android Studio: older ones write Arabic digits and swap files differently
+          java-version: 25 # as in Android Studio: older ones write other digits in Arabic
           java-package: jdk+jmods
           cache: gradle
 
@@ -66,7 +66,13 @@ jobs:
             }
             throw 'The program did not start'
           }
-          function Get-Installed { (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'Sabbora').DisplayVersion }
+          function Get-Installed {
+            $windows = New-Object -ComObject WindowsInstaller.Installer
+            foreach ($product in $windows.ProductsEx('', '', 7)) {
+              # Some of the programs that are there do not tell their names.
+              try { if ($product.InstallProperty('InstalledProductName') -eq 'Sabbora') { $product.InstallProperty('VersionString') } } catch {}
+            }
+          }
 
           Start-Process msiexec -ArgumentList '/i', "$PWD\trial\old.msi", '/qn', '/l*', "$PWD\trial\old.log" -Wait
           "Installed: $(Get-Installed)"
