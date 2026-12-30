@@ -57,7 +57,7 @@ jobs:
           SABBORA_ROOT: ${{ runner.temp }}\notebooks
         run: |
           Copy-Item desktop/build/compose/binaries/main/msi/*.msi trial/Sabbora.msi
-          $exe = "$env:LOCALAPPDATA\Programs\Sabbora\Sabbora.exe"
+          $exe = "$env:LOCALAPPDATA\SabboraApp\Sabbora.exe"
           function Wait-Program {
             foreach ($i in 1..60) {
               $link = Get-NetTCPConnection -LocalPort 47800 -State Listen -ErrorAction SilentlyContinue
