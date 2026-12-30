@@ -80,7 +80,7 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 | `calculator/` | the calculator, a page that both apps show ([more](calculator/README.md)) |
 | `models/math/` | the reader of handwritten problems ([more](models/math/README.md)) |
 
-The installer needs a full JDK 17 or newer: `.\gradlew :desktop:packageMsi`. An app that you build yourself has your own key, so Android will not install it over a published one.
+The installer needs a full JDK 25 with its `jmods`: `.\gradlew :desktop:packageMsi`. An app that you build yourself has your own key, so Android will not install it over a published one.
 
 `release.ps1` publishes a new version.
 

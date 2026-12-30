@@ -36,7 +36,10 @@ android {
     testOptions.unitTests {
         isIncludeAndroidResources = true
         // The two test classes run side by side.
-        all { it.maxParallelForks = 2 }
+        all {
+            it.maxParallelForks = 2
+            it.testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+        }
     }
 
     // The calculator: one page with everything in it.
